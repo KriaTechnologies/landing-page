@@ -12,9 +12,9 @@ html {
 }
 
 body {
-  background-color: #FAFAF7;
-  color: #0C0E0D;
-  font-feature-settings: "ss01", "cv01", "cv03";
+  background-color: #FBFAF8;
+  color: #101512;
+  letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -24,7 +24,7 @@ body {
     font-variant-numeric: tabular-nums;
   }
   .container-x {
-    @apply mx-auto w-full max-w-container px-5 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-container px-5 sm:px-8;
   }
   .text-balance {
     text-wrap: balance;
@@ -32,20 +32,13 @@ body {
   .text-pretty {
     text-wrap: pretty;
   }
-  /* subtle blueprint grid for section backdrops */
-  .grid-bg {
-    background-image:
-      linear-gradient(to right, rgba(12, 14, 13, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(12, 14, 13, 0.045) 1px, transparent 1px);
-    background-size: 44px 44px;
-  }
 }
 
 /* Accessible focus ring */
-:where(a, button, input, [tabindex]):focus-visible {
-  outline: 2px solid #0B6E52;
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #0B6B52;
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 @media (prefers-reduced-motion: reduce) {
