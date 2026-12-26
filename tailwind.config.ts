@@ -8,60 +8,52 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: "#FAFAF7",
-        surface: "#FFFFFF",
-        ink: {
-          DEFAULT: "#0C0E0D",
-          soft: "#3B423F",
-          muted: "#6B726E",
+        paper: "#FBFAF8",
+        ink: { DEFAULT: "#101512", soft: "#3A433D" },
+        muted: "#5C655E",
+        line: { DEFAULT: "#E8E4DA", strong: "#DAD4C6" },
+        accent: {
+          50: "#EAF3EE",
+          100: "#D3E7DE",
+          200: "#AED3C3",
+          500: "#0E8663",
+          600: "#0B6B52",
+          700: "#084F3C",
+          900: "#063528",
         },
-        line: {
-          DEFAULT: "#E8E5DD",
-          strong: "#D8D4C9",
-        },
-        brand: {
-          50: "#EBF5F0",
-          100: "#D4EBE0",
-          200: "#A6D6C1",
-          500: "#0E8A63",
-          600: "#0B6E52",
-          700: "#09573F",
-          900: "#063828",
+        app: {
+          line: "#EAEDEE",
+          muted: "#79847F",
+          soft: "#F6F8F7",
         },
         status: {
           match: "#0E7A52",
           "match-bg": "#E6F3EC",
-          probable: "#9A6B00",
-          "probable-bg": "#FBF2DC",
-          incompatible: "#B23A2E",
-          "incompatible-bg": "#FBE9E6",
-          insufficient: "#5B6360",
-          "insufficient-bg": "#EEEEEA",
+          prob: "#9A6B00",
+          "prob-bg": "#FBF2DC",
+          inc: "#B23A2E",
+          "inc-bg": "#FBE9E6",
         },
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
-      maxWidth: {
-        container: "1200px",
-      },
-      borderRadius: {
-        xl: "14px",
-        "2xl": "20px",
-      },
+      maxWidth: { container: "1180px", narrow: "920px" },
+      borderRadius: { xl: "14px", "2xl": "18px", "3xl": "26px" },
       boxShadow: {
-        card: "0 1px 2px rgba(12,14,13,0.04), 0 8px 24px -12px rgba(12,14,13,0.12)",
-        lift: "0 2px 4px rgba(12,14,13,0.04), 0 24px 48px -24px rgba(12,14,13,0.22)",
+        card: "0 1px 2px rgba(16,21,18,.05), 0 10px 24px -14px rgba(16,21,18,.14)",
+        float:
+          "0 40px 90px -45px rgba(11,107,82,.30), 0 18px 44px -26px rgba(16,21,18,.20)",
       },
       keyframes: {
         "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(12px)" },
+          "0%": { opacity: "0", transform: "translateY(14px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
       },
       animation: {
-        "fade-up": "fade-up 0.6s cubic-bezier(0.16,1,0.3,1) both",
+        "fade-up": "fade-up 0.7s cubic-bezier(0.16,1,0.3,1) both",
       },
     },
   },

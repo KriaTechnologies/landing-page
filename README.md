@@ -3,26 +3,34 @@
 Marketing landing page for **Kria**, a procurement intelligence platform for
 Indian manufacturing MSMEs and industrial distributors.
 
-> Know what you are buying. Know what you should pay. Know whom you can rely on.
+> Every purchase, backed by proof.
 
 ## Stack
 
-- **Next.js 14** (App Router, TypeScript)
+- **Next.js 16** (App Router, TypeScript)
 - **Tailwind CSS 3** with a bespoke design system (see `tailwind.config.ts`)
-- **Geist** typeface (self-hosted via the `geist` package — no runtime font fetch)
-- Zero client-side data dependencies; the page is statically rendered
+- **Hanken Grotesk** (display/body) and **IBM Plex Mono** (data), self-hosted via
+  `next/font/local` from `app/fonts/` (no runtime font fetch)
+- Node 22 pinned (`engines` + `.nvmrc`) for a clean Vercel build
+- Statically rendered; no client-side data dependencies
 
-## Design system
+## Design
 
-The look is deliberately editorial and restrained — warm paper, ink, and a
-single confident "Kria green" accent — to read as a serious B2B tool rather
-than generic template. The product's own principle of *never hiding
-uncertainty* drives the status-chip motif (exact / probable / incompatible /
-insufficient) used throughout, including the custom Purchase Intelligence
-Report mock (`components/ReportMock.tsx`).
+Product-led and premium: the page is carried by realistic Kria product UI, not
+decoration. Clean warm-white canvas, generous whitespace, one confident green
+accent, and minimal copy. The product mockups in `components/mocks.tsx` are the
+heart of the page:
 
-Key tokens live in `tailwind.config.ts` (`brand.*`, `status.*`, `ink.*`,
-`paper`, `line.*`). Adjust there to retune the whole site.
+- `ComparisonWorkspace` — the hero: a full comparison screen with supplier
+  columns, GST/freight breakdown and the recommended pick.
+- `QuotationVerification` — source document beside extracted, confidence-checked
+  fields.
+- `SupplierScorecard` — reliability metrics built from real orders.
+- `PurchaseReport` — the single-page Purchase Intelligence Report.
+
+The product's *never hide uncertainty* principle drives the status-chip motif
+(exact / probable / incompatible). Key tokens live in `tailwind.config.ts`
+(`accent.*`, `status.*`, `ink`, `paper`, `line.*`, `app.*`).
 
 ## Develop
 
@@ -51,15 +59,15 @@ No environment variables are required. Demo CTAs currently link to
 
 ```
 app/
-  layout.tsx      Fonts, metadata, global shell
+  layout.tsx      Local fonts, metadata, global shell
   page.tsx        Full landing page composition
   globals.css     Base styles, utilities, focus + reduced-motion
   icon.svg        Favicon
+  fonts/          Self-hosted Hanken Grotesk + IBM Plex Mono (woff2)
 components/
   Nav.tsx         Sticky nav + mobile menu
-  ReportMock.tsx  Bespoke Purchase Intelligence Report visual
-  StatusChip.tsx  Match / probable / incompatible / insufficient chips
+  mocks.tsx       Product UI visuals (comparison, verification, scorecard, report)
+  Chip.tsx        Match / probable / incompatible status chips
   Reveal.tsx      Lightweight scroll-reveal (respects reduced motion)
-  Logo.tsx        Wordmark
-  icons.tsx       Stroke icon set
+  icons.tsx       Stroke icon set + Logo
 ```
