@@ -6,11 +6,11 @@ const sans = localFont({
   variable: "--font-sans",
   display: "swap",
   src: [
-    { path: "./fonts/HankenGrotesk-400.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/HankenGrotesk-500.woff2", weight: "500", style: "normal" },
-    { path: "./fonts/HankenGrotesk-600.woff2", weight: "600", style: "normal" },
-    { path: "./fonts/HankenGrotesk-700.woff2", weight: "700", style: "normal" },
-    { path: "./fonts/HankenGrotesk-800.woff2", weight: "800", style: "normal" },
+    { path: "./fonts/Geist-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/Geist-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/Geist-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/Geist-700.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/Geist-800.woff2", weight: "800", style: "normal" },
   ],
 });
 
@@ -29,7 +29,7 @@ const SITE_URL = "https://trykria.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Kria — Every purchase, backed by proof",
+    default: "Kria · Every purchase, backed by proof",
     template: "%s · Kria",
   },
   description:
@@ -46,13 +46,13 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Kria",
-    title: "Kria — Every purchase, backed by proof",
+    title: "Kria · Every purchase, backed by proof",
     description:
       "The right supplier, at the right price. Every time. Procurement intelligence for Indian manufacturing MSMEs.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kria — Every purchase, backed by proof",
+    title: "Kria · Every purchase, backed by proof",
     description:
       "Procurement intelligence for Indian manufacturing MSMEs and industrial distributors.",
   },
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FBFAF8",
+  themeColor: "#F5F4EF",
   width: "device-width",
   initialScale: 1,
 };

@@ -52,7 +52,7 @@ export default function Nav() {
           </a>
           <a
             href="#demo"
-            className="inline-flex items-center rounded-full bg-accent-600 px-5 py-2.5 text-[0.95rem] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-accent-700"
+            className="inline-flex items-center rounded-md bg-blue-600 px-5 py-2.5 text-[0.95rem] font-semibold text-white shadow-xs transition-colors hover:bg-blue-700"
           >
             Book a demo
           </a>
@@ -83,7 +83,7 @@ export default function Nav() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-2 py-3 text-base font-medium text-muted hover:bg-accent-50 hover:text-ink"
+                className="rounded-md px-2 py-3 text-base font-medium text-muted hover:bg-blue-50 hover:text-ink"
               >
                 {l.label}
               </a>
@@ -91,7 +91,7 @@ export default function Nav() {
             <a
               href="#demo"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-accent-600 px-4 py-3 text-base font-semibold text-white"
+              className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-blue-600 px-4 py-3 text-base font-semibold text-white"
             >
               Book a demo <ArrowRight className="h-4 w-4" />
             </a>
