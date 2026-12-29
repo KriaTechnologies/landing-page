@@ -47,7 +47,14 @@ export default function Page() {
 
       {/* ============ HERO ============ */}
       <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 rule-grid opacity-[0.5]" aria-hidden />
+        <div
+          className="pointer-events-none absolute inset-0"
+          aria-hidden
+          style={{
+            background:
+              "radial-gradient(62% 78% at 82% 6%, rgba(36,89,211,0.10) 0%, rgba(36,89,211,0) 58%), linear-gradient(180deg, #FAFAF7 0%, #F5F4EF 52%)",
+          }}
+        />
         <div className="container-x relative grid items-center gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:pb-24 lg:pt-20">
           <Reveal>
             <h1 className="text-balance text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.03em] text-ink sm:text-[3.4rem] lg:text-[3.75rem]">

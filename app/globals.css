@@ -32,13 +32,6 @@ body {
   .text-pretty {
     text-wrap: pretty;
   }
-  /* fine engineering grid for section backdrops */
-  .rule-grid {
-    background-image:
-      linear-gradient(to right, rgba(23, 26, 28, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(23, 26, 28, 0.04) 1px, transparent 1px);
-    background-size: 52px 52px;
-  }
 }
 
 /* Accessible focus ring */
