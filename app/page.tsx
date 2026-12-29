@@ -1,265 +1,226 @@
 import Nav from "@/components/Nav";
 import Reveal from "@/components/Reveal";
+import { Logo, ArrowRight } from "@/components/icons";
 import {
-  ComparisonWorkspace,
-  QuotationVerification,
-  SupplierScorecard,
-  PurchaseReport,
+  HeroComparison,
+  ExtractionPanel,
+  SpecValidation,
+  LandedCostBreakdown,
+  SupplierPerformance,
+  DecisionReport,
 } from "@/components/mocks";
-import { ArrowRight, Logo, Source } from "@/components/icons";
 
-const DEMO = "mailto:hello@trykria.com?subject=Kria%20demo%20request";
+const DEMO = "mailto:hello@trykria.com?subject=Kria%20demo";
 
-function PrimaryCTA({
-  href = DEMO,
-  children,
-  size = "md",
+/* ---- shared section heading with editorial numeral ---- */
+function StepHead({
+  n,
+  title,
+  body,
 }: {
-  href?: string;
-  children: React.ReactNode;
-  size?: "md" | "lg";
+  n: string;
+  title: string;
+  body: string;
 }) {
   return (
-    <a
-      href={href}
-      className={`inline-flex items-center justify-center gap-2 rounded-full bg-accent-600 font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-accent-700 ${
-        size === "lg" ? "px-7 py-4 text-[1.02rem]" : "px-5 py-3 text-[0.95rem]"
-      }`}
-    >
-      {children}
-    </a>
+    <div>
+      <div className="flex items-baseline gap-3">
+        <span className="font-mono text-[0.95rem] font-semibold tabular-nums text-blue-500">
+          {n}
+        </span>
+        <span className="h-px flex-1 translate-y-[-3px] bg-line" aria-hidden />
+      </div>
+      <h2 className="mt-4 text-balance text-[1.6rem] font-semibold leading-[1.12] tracking-[-0.02em] text-ink sm:text-[2rem]">
+        {title}
+      </h2>
+      <p className="mt-3 max-w-prose text-pretty text-[1rem] leading-relaxed text-muted">
+        {body}
+      </p>
+    </div>
   );
 }
 
-const inputs = ["PDF", "Excel", "WhatsApp", "Email", "Scans"];
-
-const layers = [
-  ["Document", "Quotes become clean data."],
-  ["Specification", "Only comparable offers."],
-  ["Price", "The real landed cost."],
-  ["Supplier", "Trust earned by record."],
-  ["Decision", "A call you can defend."],
-];
-
 export default function Page() {
   return (
-    <>
+    <div id="top">
       <Nav />
-      <main id="top">
-        {/* ===== HERO ===== */}
-        <section className="relative overflow-hidden">
-          <div
-            className="pointer-events-none absolute left-1/2 top-[320px] h-[520px] w-[min(1120px,94vw)] -translate-x-1/2 rounded-[40px]"
-            style={{
-              background:
-                "radial-gradient(60% 75% at 50% 0, #D3E7DE, transparent 70%)",
-              opacity: 0.7,
-            }}
-            aria-hidden
-          />
-          <div className="container-x relative pt-16 text-center sm:pt-24">
-            <h1 className="mx-auto max-w-[15ch] text-balance text-[2.6rem] font-extrabold leading-[1.02] tracking-tightest sm:text-6xl lg:text-[4.6rem]">
-              Every purchase, backed by proof.
+
+      {/* ============ HERO ============ */}
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 rule-grid opacity-[0.5]" aria-hidden />
+        <div className="container-x relative grid items-center gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-16 lg:pb-24 lg:pt-20">
+          <Reveal>
+            <h1 className="text-balance text-[2.5rem] font-semibold leading-[1.04] tracking-[-0.03em] text-ink sm:text-[3.4rem] lg:text-[3.75rem]">
+              Every purchase,
+              <br />
+              backed by proof.
             </h1>
-            <p className="mx-auto mt-5 max-w-[40ch] text-pretty text-lg text-muted sm:text-xl">
-              The right supplier, at the right price. Every&nbsp;time.
+            <p className="mt-6 max-w-[34rem] text-pretty text-[1.1rem] leading-relaxed text-ink-soft">
+              The lowest quote is rarely the real cost. Kria reads every
+              supplier quotation, checks it against your specification, and shows
+              you who to buy from and exactly why.
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <PrimaryCTA size="lg">Book a demo</PrimaryCTA>
-              <a href="#how" className="inline-flex items-center gap-1.5 font-semibold text-ink">
-                See how it works <ArrowRight className="h-4 w-4" />
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={DEMO}
+                className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-6 py-3.5 text-[1rem] font-semibold text-white shadow-xs transition-colors hover:bg-blue-700"
+              >
+                Book a demo <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href="#how"
+                className="inline-flex items-center gap-2 rounded-md border border-line-strong bg-paper px-6 py-3.5 text-[1rem] font-semibold text-ink transition-colors hover:border-ink/30"
+              >
+                See how it works
               </a>
             </div>
-            <p className="mt-5 text-sm text-app-muted">
-              Built for Indian manufacturing MSMEs
+            <p className="mt-7 font-mono text-[0.72rem] uppercase tracking-[0.05em] text-muted">
+              Reads PDF, Excel, WhatsApp and photos · Handles GST, freight and
+              mixed units
             </p>
-          </div>
+          </Reveal>
 
-          <div id="product" className="container-x relative mt-14 scroll-mt-20 pb-6 sm:mt-20">
-            <div className="animate-fade-up">
-              <ComparisonWorkspace />
+          <Reveal delay={120} className="lg:pl-4">
+            <HeroComparison />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ============ NARRATIVE ============ */}
+      <section id="how" className="border-t border-line bg-paper">
+        <div className="container-x py-16 sm:py-24">
+          {/* 01 — text left, mock right */}
+          <Reveal className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <StepHead
+              n="01"
+              title="From a mess of quotes to one clean table."
+              body="Suppliers send prices however they like, on letterheads, in spreadsheets, over WhatsApp. Kria pulls every line into a single structured record and keeps a link back to the original document."
+            />
+            <ExtractionPanel />
+          </Reveal>
+
+          {/* 02 — mock dominant, text as side rail */}
+          <Reveal className="mt-24 grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
+            <div className="order-2 lg:order-1">
+              <SpecValidation />
             </div>
-          </div>
-        </section>
-
-        {/* ===== INPUTS STRIP ===== */}
-        <section className="container-x py-10">
-          <div className="flex flex-col items-center gap-5 sm:flex-row sm:justify-between">
-            <p className="text-[0.95rem] font-medium text-muted">
-              Reads the quotes your suppliers already send
-            </p>
-            <div className="flex flex-wrap items-center justify-center gap-2.5">
-              {inputs.map((i) => (
-                <span
-                  key={i}
-                  className="rounded-full border border-line bg-white px-3.5 py-1.5 text-sm font-medium text-ink-soft"
-                >
-                  {i}
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ===== FEATURE 1: VERIFY ===== */}
-        <section id="how" className="scroll-mt-20 border-t border-line/70 bg-white/50">
-          <div className="container-x grid items-center gap-10 py-20 lg:grid-cols-2 lg:gap-16 lg:py-28">
-            <Reveal>
-              <h2 className="max-w-[16ch] text-balance text-3xl font-extrabold tracking-tightest sm:text-[2.6rem]">
-                See every quote the same way.
-              </h2>
-              <p className="mt-4 max-w-[42ch] text-pretty text-lg leading-relaxed text-muted">
-                Kria reads each quotation and checks the fields that matter. It
-                confirms what it is sure of and flags the rest for a quick look,
-                so nothing slips through.
-              </p>
-            </Reveal>
-            <Reveal delay={120}>
-              <QuotationVerification />
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ===== FEATURE 2: SUPPLIER ===== */}
-        <section className="border-t border-line/70">
-          <div className="container-x grid items-center gap-10 py-20 lg:grid-cols-2 lg:gap-16 lg:py-28">
-            <Reveal className="order-2 lg:order-1">
-              <SupplierScorecard />
-            </Reveal>
-            <Reveal delay={120} className="order-1 lg:order-2">
-              <h2 className="max-w-[16ch] text-balance text-3xl font-extrabold tracking-tightest sm:text-[2.6rem]">
-                Know who actually delivers.
-              </h2>
-              <p className="mt-4 max-w-[42ch] text-pretty text-lg leading-relaxed text-muted">
-                Every supplier carries a track record built from real orders, not
-                promises. On-time, quality, and price, each one traceable to the
-                orders behind it.
-              </p>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ===== REPORT HIGHLIGHT ===== */}
-        <section id="why" className="scroll-mt-20 border-t border-line/70 bg-white/50">
-          <div className="container-x py-20 text-center lg:py-28">
-            <Reveal>
-              <h2 className="mx-auto max-w-[18ch] text-balance text-3xl font-extrabold tracking-tightest sm:text-[2.6rem]">
-                One report behind every decision.
-              </h2>
-              <p className="mx-auto mt-4 max-w-[46ch] text-pretty text-lg leading-relaxed text-muted">
-                The whole case for a purchase on a single page. Ready to approve,
-                and kept for whenever anyone asks why.
-              </p>
-            </Reveal>
-            <Reveal delay={120} className="mt-12">
-              <PurchaseReport />
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ===== FIVE LAYERS ===== */}
-        <section className="border-t border-line/70">
-          <div className="container-x py-20 lg:py-24">
-            <Reveal>
-              <h2 className="text-balance text-3xl font-extrabold tracking-tightest sm:text-[2.6rem]">
-                Five layers. One clear call.
-              </h2>
-            </Reveal>
-            <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-5">
-              {layers.map(([name, line], i) => (
-                <Reveal
-                  key={name}
-                  delay={(i % 5) * 70}
-                  className="flex flex-col gap-3 bg-paper p-6"
-                >
-                  <span className="font-mono text-sm text-accent-600">
-                    0{i + 1}
-                  </span>
-                  <div className="mt-2">
-                    <div className="text-base font-bold">{name}</div>
-                    <div className="mt-1 text-sm text-muted">{line}</div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ===== CTA ===== */}
-        <section id="demo" className="scroll-mt-20 border-t border-line/70">
-          <div className="container-x py-24">
-            <Reveal className="relative overflow-hidden rounded-3xl bg-ink px-6 py-16 text-center sm:px-12 sm:py-20">
-              <div
-                className="pointer-events-none absolute inset-x-0 top-0 h-full"
-                style={{
-                  background:
-                    "radial-gradient(60% 100% at 50% 0, rgba(14,134,99,.45), transparent 70%)",
-                }}
-                aria-hidden
+            <div className="order-1 lg:order-2">
+              <StepHead
+                n="02"
+                title="Checked against the spec you actually asked for."
+                body="A cheaper grade or the wrong section size should never slip through. Kria compares each quote to your requirement and flags what does not match, before it reaches a decision."
               />
-              <div className="relative mx-auto max-w-[36ch]">
-                <h2 className="text-balance text-3xl font-extrabold tracking-tightest text-white sm:text-5xl">
-                  See Kria on your own quotes.
-                </h2>
-                <p className="mx-auto mt-4 max-w-[40ch] text-pretty text-lg text-white/70">
-                  Bring a recent RFQ. We will turn it into a decision you can
-                  stand behind.
-                </p>
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                  <a
-                    href={DEMO}
-                    className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-[1.02rem] font-semibold text-ink transition-transform hover:-translate-y-0.5"
-                  >
-                    Book a demo <ArrowRight className="h-4 w-4" />
-                  </a>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      </main>
+            </div>
+          </Reveal>
 
-      {/* ===== FOOTER ===== */}
-      <footer className="border-t border-line">
-        <div className="container-x flex flex-col gap-8 py-12 sm:flex-row sm:items-start sm:justify-between">
-          <div className="max-w-xs">
-            <Logo className="text-[1.2rem] text-ink" markSize={24} />
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              Procurement intelligence for Indian manufacturing MSMEs and
-              industrial distributors.
+          {/* 03 — centered heading, wide mock below */}
+          <Reveal className="mt-24">
+            <div className="mx-auto max-w-2xl text-center">
+              <div className="flex items-center justify-center">
+                <span className="font-mono text-[0.95rem] font-semibold tabular-nums text-blue-500">
+                  03
+                </span>
+              </div>
+              <h2 className="mt-3 text-balance text-[1.6rem] font-semibold leading-[1.12] tracking-[-0.02em] text-ink sm:text-[2rem]">
+                The real price, once everything is added.
+              </h2>
+              <p className="mx-auto mt-3 max-w-prose text-pretty text-[1rem] leading-relaxed text-muted">
+                GST, freight, handling and payment terms quietly change the
+                ranking. Kria normalises every quote to its true landed cost, so
+                the cheapest sticker price does not win by accident.
+              </p>
+            </div>
+            <div className="mx-auto mt-10 max-w-3xl">
+              <LandedCostBreakdown />
+            </div>
+          </Reveal>
+
+          {/* 04 — mock left, text right */}
+          <Reveal className="mt-24 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className="order-2 lg:order-1">
+              <SupplierPerformance />
+            </div>
+            <div className="order-1 lg:order-2">
+              <StepHead
+                n="04"
+                title="The supplier you can rely on, not just the cheap one."
+                body="On-time delivery, spec acceptance and the history of past orders build a reliability score. Price is weighed against trust, the way an experienced buyer already does it in their head."
+              />
+            </div>
+          </Reveal>
+
+          {/* 05 — text left, mock right */}
+          <Reveal className="mt-24 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+            <StepHead
+              n="05"
+              title="A decision you can defend later."
+              body="Every recommendation carries its reasoning and a complete audit trail. When someone asks why this supplier, the answer is already written down, ready for whoever signs the purchase order."
+            />
+            <DecisionReport />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ============ CLOSING CTA ============ */}
+      <section id="demo" className="bg-ink">
+        <div className="container-x py-20 sm:py-28">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-balance text-[2rem] font-semibold leading-[1.1] tracking-[-0.02em] text-paper sm:text-[2.6rem]">
+              See it on your own quotations.
+            </h2>
+            <p className="mx-auto mt-4 max-w-prose text-pretty text-[1.05rem] leading-relaxed text-paper/70">
+              Send us a handful of recent supplier quotes. We will show you the
+              comparison Kria builds, with the spec checks and the landed cost,
+              on your own numbers.
             </p>
-            <div className="mt-4 inline-flex items-center gap-2 text-xs text-app-muted">
-              <Source className="h-3.5 w-3.5" /> Accuracy over automation
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-12 sm:gap-16">
-            <div>
-              <div className="text-xs font-semibold uppercase tracking-wide text-app-muted">
-                Product
-              </div>
-              <ul className="mt-3 space-y-2 text-sm text-ink-soft">
-                <li><a href="#product" className="hover:text-ink">The product</a></li>
-                <li><a href="#how" className="hover:text-ink">How it works</a></li>
-                <li><a href="#why" className="hover:text-ink">The report</a></li>
-              </ul>
-            </div>
-            <div>
-              <div className="text-xs font-semibold uppercase tracking-wide text-app-muted">
-                Company
-              </div>
-              <ul className="mt-3 space-y-2 text-sm text-ink-soft">
-                <li><a href="#demo" className="hover:text-ink">Book a demo</a></li>
-                <li><a href="mailto:hello@trykria.com" className="hover:text-ink">Contact</a></li>
-              </ul>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <a
+                href={DEMO}
+                className="inline-flex items-center gap-2 rounded-md bg-blue-500 px-6 py-3.5 text-[1rem] font-semibold text-white transition-colors hover:bg-blue-600"
+              >
+                Book a demo <ArrowRight className="h-4 w-4" />
+              </a>
+              <a
+                href={DEMO}
+                className="inline-flex items-center gap-2 rounded-md border border-paper/25 px-6 py-3.5 text-[1rem] font-semibold text-paper transition-colors hover:bg-paper/10"
+              >
+                Talk to the team
+              </a>
             </div>
           </div>
         </div>
-        <div className="border-t border-line">
-          <div className="container-x py-5 text-center text-xs text-app-muted sm:text-left">
-            © {new Date().getFullYear()} Kria. trykria.com
+      </section>
+
+      {/* ============ FOOTER ============ */}
+      <footer className="border-t border-line bg-paper">
+        <div className="container-x flex flex-col gap-6 py-12 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <Logo className="text-[1.2rem] text-ink" />
+            <p className="mt-2 max-w-xs text-[0.85rem] leading-relaxed text-muted">
+              Procurement intelligence for Indian manufacturing.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-x-8 gap-y-3 text-[0.9rem] font-medium text-muted">
+            <a href="#how" className="hover:text-ink">
+              How it works
+            </a>
+            <a href={DEMO} className="hover:text-ink">
+              Book a demo
+            </a>
+            <a href="mailto:hello@trykria.com" className="hover:text-ink">
+              hello@trykria.com
+            </a>
+          </div>
+        </div>
+        <div className="border-t border-line/70">
+          <div className="container-x flex flex-col gap-2 py-5 text-[0.78rem] text-muted sm:flex-row sm:items-center sm:justify-between">
+            <span>© {new Date().getFullYear()} Kria. All rights reserved.</span>
+            <span className="font-mono uppercase tracking-[0.05em]">
+              Built in India
+            </span>
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

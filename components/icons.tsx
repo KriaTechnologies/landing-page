@@ -23,13 +23,53 @@ export function ArrowRight(p: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+export function Alert(p: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M12 4 2.8 20h18.4z" />
+      <path d="M12 10v4.5M12 17.4v.1" />
+    </svg>
+  );
+}
+export function Flow(p: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...p}>
+      <rect x="3" y="4" width="7" height="5" rx="1" />
+      <rect x="14" y="15" width="7" height="5" rx="1" />
+      <path d="M6.5 9v4a2 2 0 0 0 2 2H14" />
+    </svg>
+  );
+}
+export function Spark(p: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M3 16l4-5 3 3 4-7 3 4 4-6" />
+    </svg>
+  );
+}
+export function Source(p: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M10 13a3.5 3.5 0 0 0 5 .2l2-2a3.5 3.5 0 0 0-5-5l-1 1" />
+      <path d="M14 11a3.5 3.5 0 0 0-5-.2l-2 2a3.5 3.5 0 0 0 5 5l1-1" />
+    </svg>
+  );
+}
+export function Clock(p: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...base} {...p}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </svg>
+  );
+}
 export function Grid(p: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...p}>
-      <rect x="4" y="4" width="7" height="7" rx="1.5" />
-      <rect x="13" y="4" width="7" height="7" rx="1.5" />
-      <rect x="4" y="13" width="7" height="7" rx="1.5" />
-      <rect x="13" y="13" width="7" height="7" rx="1.5" />
+      <rect x="4" y="4" width="7" height="7" rx="1.2" />
+      <rect x="13" y="4" width="7" height="7" rx="1.2" />
+      <rect x="4" y="13" width="7" height="7" rx="1.2" />
+      <rect x="13" y="13" width="7" height="7" rx="1.2" />
     </svg>
   );
 }
@@ -38,13 +78,6 @@ export function Doc(p: SVGProps<SVGSVGElement>) {
     <svg {...base} {...p}>
       <path d="M6 3.5h8L18 8v12.5H6z" />
       <path d="M14 3.5V8h4" />
-    </svg>
-  );
-}
-export function Lines(p: SVGProps<SVGSVGElement>) {
-  return (
-    <svg {...base} {...p}>
-      <path d="M4 6h16M4 12h16M4 18h10" />
     </svg>
   );
 }
@@ -72,32 +105,44 @@ export function Report(p: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
-export function Shield(p: SVGProps<SVGSVGElement>) {
+export function Lines(p: SVGProps<SVGSVGElement>) {
   return (
     <svg {...base} {...p}>
-      <path d="M12 3.5 5 6.2v5c0 4.2 3 7.8 7 9.3 4-1.5 7-5.1 7-9.3v-5z" />
-      <path d="m9 11.5 2 2 4-4.5" />
+      <path d="M4 6h16M4 12h16M4 18h10" />
     </svg>
   );
 }
-export function Source(p: SVGProps<SVGSVGElement>) {
+
+export function Logo({
+  className = "",
+  markSize = 26,
+}: {
+  className?: string;
+  markSize?: number;
+}) {
   return (
-    <svg {...base} {...p}>
-      <path d="M10 13a3.5 3.5 0 0 0 5 .2l2-2a3.5 3.5 0 0 0-5-5l-1 1" />
-      <path d="M14 11a3.5 3.5 0 0 0-5-.2l-2 2a3.5 3.5 0 0 0 5 5l1-1" />
-    </svg>
-  );
-}
-export function Logo({ className = "", markSize = 28 }: { className?: string; markSize?: number }) {
-  return (
-    <span className={`inline-flex items-center gap-2 font-extrabold tracking-[-0.03em] ${className}`}>
+    <span
+      className={`inline-flex items-center gap-2 font-bold tracking-[-0.02em] ${className}`}
+    >
       <span
-        className="flex items-center justify-center rounded-lg bg-accent-600"
+        className="flex items-center justify-center rounded-md bg-blue-500"
         style={{ width: markSize, height: markSize }}
       >
-        <svg width={markSize * 0.56} height={markSize * 0.56} viewBox="0 0 24 24" fill="none" aria-hidden>
+        <svg
+          width={markSize * 0.58}
+          height={markSize * 0.58}
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden
+        >
           <path d="M8 5v14" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M17 5 9.5 11.8 17 19" stroke="#A7D8C6" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M17 5 9.5 11.8 17 19"
+            stroke="#A9C1F2"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       </span>
       Kria
