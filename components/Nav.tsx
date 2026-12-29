@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { Logo, ArrowRight } from "./icons";
 
 const links = [
-  { href: "#product", label: "Product" },
-  { href: "#how", label: "How it works" },
-  { href: "#why", label: "Why Kria" },
+  { href: "/#product", label: "Product" },
+  { href: "/#how", label: "How it works" },
+  { href: "/#why", label: "Why Kria" },
 ];
 
 export default function Nav() {
@@ -34,7 +34,7 @@ export default function Nav() {
       }`}
     >
       <nav className="container-x flex h-[72px] items-center justify-between">
-        <a href="#top" aria-label="Kria home">
+        <a href="/#top" aria-label="Kria home">
           <Logo className="text-[1.3rem] text-ink" />
         </a>
 
@@ -47,14 +47,14 @@ export default function Nav() {
         </div>
 
         <div className="hidden items-center gap-5 md:flex">
-          <a href="#demo" className="text-[0.95rem] font-semibold text-ink">
-            Sign in
+          <a href="/#demo" className="text-[0.95rem] font-semibold text-ink">
+            Book a demo
           </a>
           <a
-            href="#demo"
+            href="/try"
             className="inline-flex items-center rounded-full bg-accent-600 px-5 py-2.5 text-[0.95rem] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-accent-700"
           >
-            Book a demo
+            Try it
           </a>
         </div>
 
@@ -89,11 +89,18 @@ export default function Nav() {
               </a>
             ))}
             <a
-              href="#demo"
+              href="/#demo"
               onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-accent-600 px-4 py-3 text-base font-semibold text-white"
+              className="mt-2 rounded-lg px-2 py-3 text-base font-medium text-muted hover:bg-accent-50 hover:text-ink"
             >
-              Book a demo <ArrowRight className="h-4 w-4" />
+              Book a demo
+            </a>
+            <a
+              href="/try"
+              onClick={() => setOpen(false)}
+              className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-accent-600 px-4 py-3 text-base font-semibold text-white"
+            >
+              Try it <ArrowRight className="h-4 w-4" />
             </a>
           </div>
         </div>

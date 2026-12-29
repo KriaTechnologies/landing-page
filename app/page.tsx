@@ -65,9 +65,9 @@ export default function Page() {
               The right supplier, at the right price. Every&nbsp;time.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-              <PrimaryCTA size="lg">Book a demo</PrimaryCTA>
-              <a href="#how" className="inline-flex items-center gap-1.5 font-semibold text-ink">
-                See how it works <ArrowRight className="h-4 w-4" />
+              <PrimaryCTA size="lg" href="/try">Try it on a quote</PrimaryCTA>
+              <a href={DEMO} className="inline-flex items-center gap-1.5 font-semibold text-ink">
+                Book a demo <ArrowRight className="h-4 w-4" />
               </a>
             </div>
             <p className="mt-5 text-sm text-app-muted">
@@ -207,10 +207,16 @@ export default function Page() {
                 </p>
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                   <a
-                    href={DEMO}
+                    href="/try"
                     className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-[1.02rem] font-semibold text-ink transition-transform hover:-translate-y-0.5"
                   >
-                    Book a demo <ArrowRight className="h-4 w-4" />
+                    Try it on a quote <ArrowRight className="h-4 w-4" />
+                  </a>
+                  <a
+                    href={DEMO}
+                    className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-4 text-[1.02rem] font-semibold text-white transition-colors hover:bg-white/10"
+                  >
+                    Book a demo
                   </a>
                 </div>
               </div>
